@@ -1,6 +1,6 @@
-#import "@preview/gentle-clues:1.1.0": *
-#import "@preview/cetz:0.3.1": canvas
-#import "@preview/cetz-plot:0.1.0": plot, chart
+#import "@preview/gentle-clues:1.2.0": *
+#import "@preview/cetz:0.4.2": canvas
+#import "@preview/cetz-plot:0.1.3": plot, chart
 #import "tids.zh.typ": tids
 
 

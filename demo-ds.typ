@@ -1,5 +1,5 @@
 #import "tids.typ": tids
-#import "@preview/gentle-clues:1.1.0": *
+#import "@preview/gentle-clues:1.2.0": *
 
 #let metadata = (
     title: [FXC1117 Flux Capacitor],

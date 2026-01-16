@@ -1,5 +1,6 @@
-#import "@preview/cetz:0.3.1": canvas
-#import "@preview/cetz-plot:0.1.0": plot, chart
+#import "@preview/cetz:0.4.2": canvas
+#import "@preview/cetz-plot:0.1.3": plot, chart
+
 
 #let company_info = (
     name:           "命数半导电股份有限公司",
