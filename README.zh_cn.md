@@ -1,5 +1,7 @@
 # tids: A TI-Style Datasheet Template for Typst
 
+![CI](https://github.com/oldrev/tids/workflows/CI/badge.svg)
+
 [English](README.md) | 简体中文
 
 本项目是一个出于演示和评估的目的创建的 TI 风格电子元件规格书模板。
