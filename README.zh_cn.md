@@ -23,6 +23,7 @@
 0. 如果你还没有 Typst 就先安装：
     ```powershell
     winget install --id Typst.Typst
+    winget install --id GnuWin32.Make
     ```
     演示的模板用到了思源黑体和思源宋体，可以到 Adobe 的官方仓库下载：
     [https://github.com/adobe-fonts/source-han-sans] (https://github.com/adobe-fonts/source-han-sans) 并安装到操作系统中;
@@ -32,7 +33,7 @@
    ```
 3. 构建示例 PDF 文件：
     ```bash
-    typst compile demo-ds.zh.typ
+    make
     ```
 4. 赏玩生成的 [`demo-ds.zh.pdf`](demo-ds.zh.pdf) PDF 文件。
 

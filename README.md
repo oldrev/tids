@@ -24,6 +24,7 @@ This is an open-source project created solely for demonstration purposes, with n
 0. Install Typst if you don't have:
     ```powershell
     winget install --id Typst.Typst
+    winget install -e --id GnuWin32.Make
     ```
 1. Clone this repository locally:
    ```bash
@@ -31,7 +32,7 @@ This is an open-source project created solely for demonstration purposes, with n
    ```
 3. Build the PDF example:
     ```bash
-    typst compile demo-ds.typ
+    make
     ```
 4. Check the generated [`demo-ds.pdf`](demo-ds.pdf) out.
 
