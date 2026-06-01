@@ -26,10 +26,10 @@
         code:           ("Source Han Mono"),
     )
 
-    set text(font: fonts.text, size: 10.5pt)
-    show strong: it => text(font: fonts.text_strong, weight: "bold", it)
+    set text(font: fonts.text, size: 9.5pt, weight: 400)
+    show strong: it => text(font: fonts.text_strong, weight: 500, it)
     show link: it => text(fill: rgb("#0000FF"))[#it]
-    set page(paper: "a4")
+    set page(paper: "a4", margin: (left: 19mm, right: 19mm))
 
     // Figure styles
     show figure.caption: set text(
@@ -154,7 +154,7 @@
                 image(icon, height: 6.5mm),
                 align(left, {
                     set par(leading: 1mm)
-                    set text(9pt, fill: black)
+                    set text(8pt, fill: black)
                     body
                 })
             )
@@ -162,7 +162,7 @@
     }
 
     let cover_page() = page(
-        margin: (top: 16mm, left: 1in, right: 15mm),
+        margin: (top: 5mm, left: 19mm, right: 19mm),
         header: none,
         header-ascent: 0%+0pt,
         footer: cover_page_footer
@@ -296,7 +296,7 @@
     ]
 
 
-    set par(leading: 0.75em)
+    set par(leading: 0.55em)
 
     set page(
         numbering: "(1 / 1)",

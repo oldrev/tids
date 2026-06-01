@@ -26,10 +26,10 @@
         code:           ("Consolas", "Noto Sans Mono"),
     )
 
-    set text(font: fonts.text, size: 10.5pt)
-    show strong: it => text(font: fonts.text_strong, it)
+    set text(font: fonts.text, size: 8.5pt, weight: 400)
+    show strong: it => text(font: fonts.text_strong, weight: 500, it)
     show link: it => text(fill: rgb("#0000FF"))[#it]
-    set page(paper: "a4")
+    set page(paper: "a4", margin: (left: 19mm, right: 19mm))
 
     // Figure styles
     show figure.caption: set text(
@@ -176,7 +176,7 @@
         #lorem(30)
     ]
 
-    set par(leading: 0.75em)
+    set par(leading: 0.55em)
 
     set page(
         numbering: "(1 / 1)",
