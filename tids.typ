@@ -1,20 +1,18 @@
 #import "@preview/cetz:0.4.2": canvas
 #import "@preview/cetz-plot:0.1.3": plot, chart
 
-#let company_info = (
-    name:           "Mingshu Semiconductors Inc.",
-    logo:           "./assets/demo-logo.svg",
-    website_url:    "https://github.com/oldrev",
-)
-
-
 #let tids(ds_metadata: (
         title: [YourDSTitle],
         product: [YourProductName],
         product_url: "https://github.com/oldrev/tids",
         revision: [CurrentRevision],
-        publish_date: [PublishedOn]
-    ), features: [], applications: [], desc: [], rev_list: [], doc: []) = {
+        publish_date: [PublishedOn],
+        company_info: (
+            name: [YourCompanyName],
+            logo: "company_asset.svg",
+            website_url: "company.com",
+        ),
+    ), features: none, applications: none, desc: [], rev_list: array(()), doc: [], backcover: none) = {
 
     let fonts = (
         serif:          ("Spectral Regular", "Times New Roman", "Noto Serif", "Liberation Serif"),
@@ -45,13 +43,11 @@
     set table(
         stroke: 0.5pt,
         fill: (_, y) => if y == 0 { gray.lighten(75%) },
-        align: (_, y) => if y == 0 { align(center) },
+        align: (_, y) => if y == 0 { center } else {left},
     )
     show table.header: strong
     show table.cell.where(y: 0): set text(weight: "semibold")
 
-
-    let lastest_rev = rev_list.first()
 
     let outline_page() = {
         [
@@ -65,6 +61,7 @@
 
             #line(length: 100%, stroke: 1pt)
 
+            #if rev_list.len() > 0 [
             = Revisions
 
             <Revisions>
@@ -83,10 +80,11 @@
                     v(0.65em)
                 }
             })
+            ]
         ]
     }
 
-    let page_footer() = {
+    let page_footer(company_info) = {
         line(length: 100%, stroke: 1pt)
         v(-0.65em)
         set text(10pt, baseline: 0pt)
@@ -154,7 +152,7 @@
 
     }
 
-    let backcover_page() = [
+    let backcover_page(body) = [
         #counter(page).update(n => n - 1)
         #set page(
             numbering: none,
@@ -169,15 +167,15 @@
             #heading(level: 1, outlined: false)[IMPORTANT NOTICE AND DISCLAIMER]
         ]
 
-        #lorem(30)
-
-        #lorem(50)
-
-        #lorem(30)
+        #body
     ]
 
     set par(leading: 0.55em)
 
+    let lastest_rev = rev_list.first(default: (
+        rev: [],
+        date: datetime.today().display(),
+    ))
     set page(
         numbering: "(1 / 1)",
         footer-descent: 2em,
@@ -191,7 +189,7 @@
                         gutter: 3pt,
                         [
                             #set align(left)
-                            #link(company_info.website_url)[#image(company_info.logo, height: 28pt)]
+                            #link(ds_metadata.company_info.website_url)[#image(ds_metadata.company_info.logo, height: 28pt)]
                         ],
                         [
                             #set align(right)
@@ -213,7 +211,7 @@
                         ],
                         [
                             #set align(right)
-                            #link(company_info.website_url)[#image(company_info.logo, height: 28pt)]
+                            #link(ds_metadata.company_info.website_url)[#image(ds_metadata.company_info.logo, height: 28pt)]
                         ],
                     )
                 }
@@ -221,7 +219,7 @@
             #v(-0.65em)
             #line(length: 100%, stroke: 1pt)
         ],
-        footer: page_footer(),
+        footer: page_footer(ds_metadata.company_info),
         // background: rotate(45deg,
         //    text(80pt, fill: rgb("FFCBC4"))[
         //  *CONFIDENTIAL*
@@ -260,15 +258,19 @@
 ): set figure.caption(position: top)
 
 
+#if features != none [
 = Features
 <TitlePageFeatures>
 
 #features
+]
 
+#if applications != none [
 = Applications
 <TitlePageApplications>
 
 #applications
+]
 
 #colbreak()
 
@@ -276,20 +278,6 @@
 <Description>
 
 #desc
-
-    #figure(rect(height: 30%,
-    canvas(length: 0.75cm, {
-        plot.plot(size: (8, 6),
-        x-tick-step: 1,
-        x-ticks: ((-calc.pi, $-pi$), (0, $0$), (calc.pi, $pi$)),
-        y-tick-step: 1,
-        {
-            plot.add(
-            domain: (-calc.pi, calc.pi), x => calc.sin(x * 1rad))
-        })
-    })
-    ), caption: [Awesome Performance])
-
 ])
 
     pagebreak()
@@ -305,7 +293,8 @@
 
     afterwords_page()
 
-    pagebreak()
-
-    backcover_page()
+    if backcover != none {
+        pagebreak() 
+        backcover_page(backcover)
+    }
 }
